@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-section">
+    <div class="section-shell">
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow">Збережені запити</p>
+                <h1>Історія перевірок</h1>
+            </div>
+            <p>Тут показані тільки IP-запити користувача {{ user.username }}.</p>
+        </div>
+
+        {% if error %}
+            <div class="alert error">{{ error }}</div>
+        {% endif %}
+
+        {% if history %}
+            <div class="history-list">
+                {% for item in history %}
+                    <article class="history-card">
+                        <div>
+                            <p class="history-ip">{{ item.ip_address }}</p>
+                            <p class="history-location">
+                                {{ item.country or "Країна невідома" }}
+                                {% if item.city %} · {{ item.city }}{% endif %}
+                            </p>
+                        </div>
+                        <div class="history-details">
+                            <span>{{ item.timezone or "Часовий пояс невідомий" }}</span>
+                            <span>{{ item.isp or "Провайдер невідомий" }}</span>
+                            <span>{{ item.requested_at.strftime("%d.%m.%Y %H:%M") }}</span>
+                        </div>
+                    </article>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state wide">
+                <p class="eyebrow">Поки порожньо</p>
+                <h2>Історія ще не містить запитів</h2>
+                <p>Перейдіть до панелі та виконайте першу перевірку IP-адреси.</p>
+                <a class="button primary" href="/dashboard">Перевірити IP</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

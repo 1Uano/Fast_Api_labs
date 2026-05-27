@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Профіль | Kharkiv Auth App{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div class="container">
+        <p class="eyebrow">Особистий кабінет</p>
+        <h1>Профіль користувача</h1>
+        <p>Ця сторінка доступна тільки після входу в систему.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container profile-grid">
+        <article class="profile-card">
+            <span class="avatar">{{ user.username[:1] | upper }}</span>
+            <div>
+                <h2>{{ user.username }}</h2>
+                <p>{{ user.email }}</p>
+            </div>
+        </article>
+
+        <article class="details-card">
+            <h2>Дані акаунта</h2>
+            <dl class="info-list compact">
+                <div>
+                    <dt>Username</dt>
+                    <dd>{{ user.username }}</dd>
+                </div>
+                <div>
+                    <dt>Email</dt>
+                    <dd>{{ user.email }}</dd>
+                </div>
+                <div>
+                    <dt>Роль</dt>
+                    <dd><span class="role-badge">{{ user.role }}</span></dd>
+                </div>
+            </dl>
+        </article>
+    </div>
+</section>
+{% endblock %}

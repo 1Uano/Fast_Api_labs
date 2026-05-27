@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-content">
+        <div class="hero-copy">
+            <p class="eyebrow">REST API сервіс на FastAPI</p>
+            <h1>Сервіс геолокації IP</h1>
+            <p class="hero-text">
+                Перевіряйте IP-адреси, отримуйте країну, місто, координати,
+                часовий пояс та провайдера. Авторизовані користувачі бачать
+                власну історію запитів.
+            </p>
+            <div class="hero-actions">
+                {% if user %}
+                    <a class="button primary" href="/dashboard">Перейти до панелі</a>
+                    <a class="button secondary" href="/history">Переглянути історію</a>
+                {% else %}
+                    <a class="button primary" href="/register">Створити акаунт</a>
+                    <a class="button secondary" href="/login">Увійти</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="map-visual" aria-hidden="true">
+            <div class="map-grid">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span class="active"></span><span></span><span></span>
+                <span></span><span></span><span class="accent"></span><span></span>
+                <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="route-line"></div>
+            <div class="pin pin-one"></div>
+            <div class="pin pin-two"></div>
+            <div class="metric metric-a">8.8.8.8</div>
+            <div class="metric metric-b">Київ · UTC+2</div>
+        </div>
+    </div>
+</section>
+
+<section class="feature-band">
+    <div class="section-shell feature-grid">
+        <article class="feature-card">
+            <h2>Валідація IP</h2>
+            <p>Адреса перевіряється стандартним модулем Python <code>ipaddress</code>.</p>
+        </article>
+        <article class="feature-card">
+            <h2>Авторизація</h2>
+            <p>Реєстрація, вхід, хешування паролів і JWT-токени для захищених маршрутів.</p>
+        </article>
+        <article class="feature-card">
+            <h2>Історія</h2>
+            <p>Кожен запит зберігається у MongoDB і доступний тільки його власнику.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-heading">
+    <div class="container heading-inner">
+        <div>
+            <p class="eyebrow">Новий запис</p>
+            <h1>Додати фільм</h1>
+            <p>Заповніть форму, щоб створити новий запис у SQLite.</p>
+        </div>
+        <a class="button button-secondary" href="{{ url_for('movies_list') }}">До каталогу</a>
+    </div>
+</section>
+
+<section class="container content-section form-layout">
+    <form class="movie-form" method="post" action="{{ url_for('movie_create') }}" novalidate>
+        {% if errors.get("form") %}
+            <div class="form-alert">{{ errors.get("form") }}</div>
+        {% endif %}
+
+        <div class="form-field">
+            <label for="title">Назва фільму</label>
+            <input
+                id="title"
+                name="title"
+                type="text"
+                value="{{ values.get('title', '') }}"
+                maxlength="150"
+                aria-invalid="{{ 'true' if errors.get('title') else 'false' }}"
+            >
+            {% if errors.get("title") %}
+                <p class="field-error">{{ errors.get("title") }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-field">
+            <label for="director">Режисер</label>
+            <input
+                id="director"
+                name="director"
+                type="text"
+                value="{{ values.get('director', '') }}"
+                maxlength="120"
+                aria-invalid="{{ 'true' if errors.get('director') else 'false' }}"
+            >
+            {% if errors.get("director") %}
+                <p class="field-error">{{ errors.get("director") }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-field">
+            <label for="genre">Жанр</label>
+            <input
+                id="genre"
+                name="genre"
+                type="text"
+                value="{{ values.get('genre', '') }}"
+                maxlength="80"
+                aria-invalid="{{ 'true' if errors.get('genre') else 'false' }}"
+            >
+            {% if errors.get("genre") %}
+                <p class="field-error">{{ errors.get("genre") }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-field">
+            <label for="duration">Тривалість у хвилинах</label>
+            <input
+                id="duration"
+                name="duration"
+                type="number"
+                min="1"
+                max="600"
+                step="1"
+                value="{{ values.get('duration', '') }}"
+                aria-invalid="{{ 'true' if errors.get('duration') else 'false' }}"
+            >
+            {% if errors.get("duration") %}
+                <p class="field-error">{{ errors.get("duration") }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-actions">
+            <button class="button button-primary" type="submit">Зберегти фільм</button>
+            <a class="button button-secondary" href="{{ url_for('movies_list') }}">Скасувати</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

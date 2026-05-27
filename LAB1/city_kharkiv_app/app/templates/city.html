@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-hero">
+    <div>
+        <p class="eyebrow">Дані передані з Python у Jinja2</p>
+        <h1>{{ city.name }}</h1>
+        <p>{{ city.description }}</p>
+    </div>
+</section>
+
+<section class="section section-tight">
+    <div class="stats-grid" aria-label="Основна інформація про місто">
+        <article class="stat-card">
+            <span>Рік заснування</span>
+            <strong>{{ city.founded_year }}</strong>
+        </article>
+        <article class="stat-card">
+            <span>Країна</span>
+            <strong>{{ city.country }}</strong>
+        </article>
+        <article class="stat-card">
+            <span>Регіон</span>
+            <strong>{{ city.region }}</strong>
+        </article>
+        <article class="stat-card">
+            <span>Масштаб</span>
+            <strong>{{ city.population_note }}</strong>
+        </article>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-heading">
+        <p class="eyebrow">Цікаві факти</p>
+        <h2>Чим вирізняється Харків</h2>
+    </div>
+
+    <div class="cards-grid">
+        {% for fact in city.facts %}
+        <article class="info-card">
+            <h3>{{ fact.title }}</h3>
+            <p>{{ fact.text }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section section-muted">
+    <div class="section-heading">
+        <p class="eyebrow">Відомі місця</p>
+        <h2>Локації, які формують образ міста</h2>
+    </div>
+
+    <div class="landmarks-list">
+        {% for landmark in city.landmarks %}
+        <article class="landmark-item">
+            <span class="landmark-number">{{ loop.index }}</span>
+            <div>
+                <h3>{{ landmark.name }}</h3>
+                <p>{{ landmark.description }}</p>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

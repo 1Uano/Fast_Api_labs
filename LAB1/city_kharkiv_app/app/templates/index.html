@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero hero-home" style="background-image: linear-gradient(90deg, rgba(15, 23, 42, 0.82), rgba(15, 23, 42, 0.34)), url('{{ url_for('static', path='/images/kharkiv-hero.png') }}');">
+    <div class="hero-content">
+        <p class="eyebrow">Міський путівник</p>
+        <h1>Харків</h1>
+        <p class="hero-text">
+            Короткий, охайний і сучасний веб-додаток про місто з сильною історією,
+            науковою традицією та впізнаваною архітектурою.
+        </p>
+        <div class="hero-actions">
+            <a class="button button-primary" href="/city">Дізнатися про Харків</a>
+            <a class="button button-secondary" href="/feedback">Залишити відгук</a>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-heading">
+        <p class="eyebrow">Що є на сайті</p>
+        <h2>Стисла довідка без зайвого шуму</h2>
+    </div>
+
+    <div class="cards-grid">
+        {% for item in highlights %}
+        <article class="info-card">
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.text }}</p>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

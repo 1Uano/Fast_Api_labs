@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Про Харків | Kharkiv Auth App{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div class="container">
+        <p class="eyebrow">Індивідуальне завдання</p>
+        <h1>{{ city.name }}</h1>
+        <p>{{ city.description }}</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container city-layout">
+        <aside class="info-panel">
+            <h2>Коротко про місто</h2>
+            <dl class="info-list">
+                <div>
+                    <dt>Назва</dt>
+                    <dd>{{ city.name }}</dd>
+                </div>
+                <div>
+                    <dt>Країна</dt>
+                    <dd>{{ city.country }}</dd>
+                </div>
+                <div>
+                    <dt>Регіон</dt>
+                    <dd>{{ city.region }}</dd>
+                </div>
+                <div>
+                    <dt>Рік заснування</dt>
+                    <dd>{{ city.founded }}</dd>
+                </div>
+            </dl>
+        </aside>
+
+        <div class="city-content">
+            <article class="content-block">
+                <h2>Цікаві факти</h2>
+                <div class="fact-grid">
+                    {% for fact in city.facts %}
+                        <div class="fact-card">
+                            <span>{{ loop.index }}</span>
+                            <p>{{ fact }}</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </article>
+
+            <article class="content-block">
+                <h2>Відомі місця</h2>
+                <div class="place-grid">
+                    {% for place in city.places %}
+                        <article class="place-card">
+                            <h3>{{ place.name }}</h3>
+                            <p>{{ place.description }}</p>
+                        </article>
+                    {% endfor %}
+                </div>
+            </article>
+
+            <article class="content-block accent-block">
+                <h2>Роль в історії та культурі України</h2>
+                <p>{{ city.history_culture }}</p>
+            </article>
+        </div>
+    </div>
+</section>
+{% endblock %}

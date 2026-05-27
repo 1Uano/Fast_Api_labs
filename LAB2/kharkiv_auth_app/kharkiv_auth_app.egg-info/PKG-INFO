@@ -1,0 +1,89 @@
+Metadata-Version: 2.4
+Name: kharkiv-auth-app
+Version: 0.1.0
+Summary: Навчальний веб-додаток FastAPI з авторизацією та сторінкою про Харків.
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi>=0.115.0
+Requires-Dist: uvicorn[standard]>=0.30.0
+Requires-Dist: jinja2>=3.1.4
+Requires-Dist: python-multipart>=0.0.9
+Requires-Dist: pydantic>=2.7.0
+Requires-Dist: itsdangerous>=2.2.0
+
+# Kharkiv Auth App
+
+Навчальний веб-додаток на FastAPI українською мовою. Проєкт містить сторінку з інформацією про місто Харків, реєстрацію, вхід, вихід, профіль користувача та просту авторизацію з ролями `user` і `admin`.
+
+## Функціональність
+
+- головна сторінка з hero-блоком;
+- сторінка `/city` з даними про Харків, які передаються з Python у Jinja2-шаблон;
+- реєстрація користувача через HTML-форму;
+- хешування паролів перед збереженням у SQLite;
+- вхід і вихід через браузерні сесії;
+- профіль, доступний тільки авторизованому користувачу;
+- адмін-панель зі списком користувачів;
+- автоматичне створення таблиці `users` і тестового адміністратора при першому запуску.
+
+## Технології
+
+- FastAPI
+- Jinja2Templates
+- StaticFiles
+- SessionMiddleware
+- Pydantic
+- SQLite через стандартний модуль `sqlite3`
+- Uvicorn
+- python-multipart
+- pyproject.toml для залежностей
+
+## Запуск
+
+Створіть і активуйте віртуальне середовище:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+Встановіть залежності через `pyproject.toml`:
+
+```powershell
+pip install -e .
+```
+
+Запустіть сервер:
+
+```powershell
+uvicorn app.main:app --reload
+```
+
+Після запуску відкрийте в браузері:
+
+```text
+http://127.0.0.1:8000
+```
+
+## Маршрути
+
+- `/` - головна сторінка;
+- `/city` - інформація про Харків;
+- `/register` - реєстрація користувача;
+- `/login` - вхід користувача;
+- `/logout` - вихід користувача;
+- `/profile` - профіль авторизованого користувача;
+- `/admin` - адмін-панель.
+
+## Тестовий адміністратор
+
+При першому запуску автоматично створюється адміністратор:
+
+```text
+username: admin
+email: admin@kharkiv.local
+password: admin123
+role: admin
+```
+
+Файл `requirements.txt` не використовується: усі залежності описані в `pyproject.toml`.

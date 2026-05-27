@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }} | {{ app_title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav-shell" aria-label="Головна навігація">
+            <a class="brand" href="/">
+                <span class="brand-mark">IP</span>
+                <span>Геолокація</span>
+            </a>
+            <div class="nav-links">
+                <a href="/docs">API</a>
+                {% if user %}
+                    <a href="/dashboard">Панель</a>
+                    <a href="/history">Історія</a>
+                    <a class="nav-action" href="/logout">Вийти</a>
+                {% else %}
+                    <a href="/login">Увійти</a>
+                    <a class="nav-action" href="/register">Реєстрація</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <span>Лабораторна робота №4</span>
+        <span>FastAPI · MongoDB · JWT</span>
+    </footer>
+</body>
+</html>

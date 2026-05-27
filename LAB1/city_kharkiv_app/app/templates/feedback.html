@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-hero page-hero-compact">
+    <div>
+        <p class="eyebrow">Форма з POST-запитом</p>
+        <h1>Зворотний зв'язок</h1>
+        <p>Надішліть коротке повідомлення про сайт або поділіться враженням про Харків.</p>
+    </div>
+</section>
+
+<section class="section section-tight">
+    {% if is_sent %}
+    <div class="success-panel">
+        <span class="success-icon">✓</span>
+        <h2>Повідомлення успішно надіслано</h2>
+        <p>
+            Дякуємо, {{ feedback.name }}. Ваша форма пройшла Pydantic-валідацію,
+            а дані були оброблені POST-маршрутом FastAPI.
+        </p>
+        <a class="button button-primary" href="/feedback">Надіслати ще одне</a>
+    </div>
+    {% else %}
+    <form class="feedback-form" method="post" action="/feedback" novalidate>
+        <div class="form-row">
+            <label for="name">Ім'я</label>
+            <input
+                id="name"
+                name="name"
+                type="text"
+                value="{{ form_data.get('name', '') }}"
+                placeholder="Наприклад, Олена"
+                autocomplete="name"
+                required
+            >
+            {% if field_errors.get('name') %}
+            <p class="field-error">{{ field_errors.get('name') }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-row">
+            <label for="email">Email</label>
+            <input
+                id="email"
+                name="email"
+                type="email"
+                value="{{ form_data.get('email', '') }}"
+                placeholder="name@example.com"
+                autocomplete="email"
+                required
+            >
+            {% if field_errors.get('email') %}
+            <p class="field-error">{{ field_errors.get('email') }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-row">
+            <label for="message">Повідомлення</label>
+            <textarea
+                id="message"
+                name="message"
+                rows="6"
+                placeholder="Напишіть ваше повідомлення"
+                required
+            >{{ form_data.get('message', '') }}</textarea>
+            {% if field_errors.get('message') %}
+            <p class="field-error">{{ field_errors.get('message') }}</p>
+            {% endif %}
+        </div>
+
+        <button class="button button-primary form-submit" type="submit">Надіслати повідомлення</button>
+    </form>
+    {% endif %}
+</section>
+{% endblock %}

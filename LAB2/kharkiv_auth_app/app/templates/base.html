@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Kharkiv Auth App{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/styles.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <nav class="navbar container" aria-label="Головна навігація">
+            <a class="brand" href="/">Kharkiv Auth</a>
+            <div class="nav-links">
+                <a class="{% if request.url.path == '/' %}active{% endif %}" href="/">Головна</a>
+                <a class="{% if request.url.path == '/city' %}active{% endif %}" href="/city">Про Харків</a>
+
+                {% if current_user %}
+                    <a class="{% if request.url.path == '/profile' %}active{% endif %}" href="/profile">Профіль</a>
+                    {% if current_user.role == 'admin' %}
+                        <a class="{% if request.url.path == '/admin' %}active{% endif %}" href="/admin">Адмін-панель</a>
+                    {% endif %}
+                    <a class="nav-action" href="/logout">Вийти</a>
+                {% else %}
+                    <a class="{% if request.url.path == '/register' %}active{% endif %}" href="/register">Реєстрація</a>
+                    <a class="nav-action" href="/login">Увійти</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>Навчальний проєкт FastAPI</span>
+            <span>Харків, Україна</span>
+        </div>
+    </footer>
+</body>
+</html>

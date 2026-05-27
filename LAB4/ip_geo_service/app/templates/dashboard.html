@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-section">
+    <div class="section-shell">
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow">Кабінет користувача</p>
+                <h1>Перевірка IP-адреси</h1>
+            </div>
+            <p>Вітаємо, {{ user.username }}. Введіть IPv4 або IPv6 адресу для пошуку геолокації.</p>
+        </div>
+
+        <div class="workspace-grid">
+            <div class="tool-card">
+                {% if error %}
+                    <div class="alert error">{{ error }}</div>
+                {% endif %}
+
+                <form method="post" action="/dashboard" class="lookup-form">
+                    <label>
+                        <span>IP-адреса</span>
+                        <input
+                            type="text"
+                            name="ip_address"
+                            value="{{ ip_address or '' }}"
+                            placeholder="Наприклад, 8.8.8.8"
+                            required
+                        >
+                    </label>
+                    <button class="button primary" type="submit">Перевірити</button>
+                </form>
+            </div>
+
+            <div class="result-card">
+                {% if result %}
+                    <div class="result-header">
+                        <p class="eyebrow">Результат</p>
+                        <h2>{{ result.ip_address }}</h2>
+                    </div>
+                    <dl class="result-grid">
+                        <div><dt>Країна</dt><dd>{{ result.country or "Немає даних" }}</dd></div>
+                        <div><dt>Регіон</dt><dd>{{ result.region or "Немає даних" }}</dd></div>
+                        <div><dt>Місто</dt><dd>{{ result.city or "Немає даних" }}</dd></div>
+                        <div><dt>Широта</dt><dd>{{ result.latitude or "Немає даних" }}</dd></div>
+                        <div><dt>Довгота</dt><dd>{{ result.longitude or "Немає даних" }}</dd></div>
+                        <div><dt>Часовий пояс</dt><dd>{{ result.timezone or "Немає даних" }}</dd></div>
+                        <div><dt>Провайдер</dt><dd>{{ result.isp or "Немає даних" }}</dd></div>
+                        <div><dt>Організація</dt><dd>{{ result.organization or "Немає даних" }}</dd></div>
+                    </dl>
+                {% else %}
+                    <div class="empty-state">
+                        <p class="eyebrow">Очікування запиту</p>
+                        <h2>Результат з'явиться тут</h2>
+                        <p>Після успішної перевірки запит автоматично потрапить до історії.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

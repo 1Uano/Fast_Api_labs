@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-heading">
+    <div class="container heading-inner">
+        <div>
+            <p class="eyebrow">Картка фільму</p>
+            <h1>{{ movie.title }}</h1>
+            <p>Повна інформація про вибраний запис із бази даних.</p>
+        </div>
+        <a class="button button-secondary" href="{{ url_for('movies_list') }}">До списку</a>
+    </div>
+</section>
+
+<section class="container content-section detail-layout">
+    <article class="detail-panel">
+        <div class="detail-poster" aria-hidden="true">
+            <span>{{ movie.title[:1] }}</span>
+        </div>
+
+        <div class="detail-content">
+            <dl class="movie-details">
+                <div>
+                    <dt>Назва</dt>
+                    <dd>{{ movie.title }}</dd>
+                </div>
+                <div>
+                    <dt>Режисер</dt>
+                    <dd>{{ movie.director }}</dd>
+                </div>
+                <div>
+                    <dt>Жанр</dt>
+                    <dd>{{ movie.genre }}</dd>
+                </div>
+                <div>
+                    <dt>Тривалість</dt>
+                    <dd>{{ movie.duration }} хвилин</dd>
+                </div>
+            </dl>
+
+            <div class="detail-actions">
+                <a class="button button-primary" href="{{ url_for('movie_edit_form', movie_id=movie.id) }}">Редагувати</a>
+                <a class="button button-secondary" href="{{ url_for('movies_list') }}">Повернутися</a>
+            </div>
+        </div>
+    </article>
+</section>
+{% endblock %}

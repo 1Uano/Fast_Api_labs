@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Реєстрація | Kharkiv Auth App{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+    <div class="auth-card">
+        <p class="eyebrow">Новий обліковий запис</p>
+        <h1>Реєстрація</h1>
+        <p class="form-hint">Після реєстрації користувач автоматично отримує роль user.</p>
+
+        {% if error %}
+            <div class="alert error">{{ error }}</div>
+        {% endif %}
+
+        <form class="auth-form" method="post" action="/register">
+            <label for="username">Ім'я користувача</label>
+            <input
+                id="username"
+                name="username"
+                type="text"
+                value="{{ form.username or '' }}"
+                minlength="3"
+                maxlength="50"
+                autocomplete="username"
+                required
+            >
+
+            <label for="email">Email</label>
+            <input
+                id="email"
+                name="email"
+                type="email"
+                value="{{ form.email or '' }}"
+                autocomplete="email"
+                required
+            >
+
+            <label for="password">Пароль</label>
+            <input
+                id="password"
+                name="password"
+                type="password"
+                minlength="6"
+                maxlength="128"
+                autocomplete="new-password"
+                required
+            >
+
+            <button class="button primary full-width" type="submit">Створити акаунт</button>
+        </form>
+
+        <p class="form-footer">Вже маєте акаунт? <a href="/login">Увійдіть</a>.</p>
+    </div>
+</section>
+{% endblock %}

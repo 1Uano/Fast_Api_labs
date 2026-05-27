@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-heading">
+    <div class="container heading-inner">
+        <div>
+            <p class="eyebrow">Каталог</p>
+            <h1>Усі фільми</h1>
+            <p>Переглядайте колекцію, відкривайте картку фільму або швидко оновлюйте дані.</p>
+        </div>
+        <a class="button button-primary" href="{{ url_for('movie_create_form') }}">Додати фільм</a>
+    </div>
+</section>
+
+<section class="container content-section">
+    {% if movies %}
+        <div class="movie-grid" aria-label="Список фільмів">
+            {% for movie in movies %}
+                <article class="movie-card">
+                    <div class="movie-card-top">
+                        <span class="badge">{{ movie.genre }}</span>
+                        <span class="duration">{{ movie.duration }} хв</span>
+                    </div>
+
+                    <h2>
+                        <a href="{{ url_for('movie_detail', movie_id=movie.id) }}">{{ movie.title }}</a>
+                    </h2>
+
+                    <p class="movie-director">Режисер: {{ movie.director }}</p>
+
+                    <div class="card-actions">
+                        <a class="button button-small button-secondary" href="{{ url_for('movie_detail', movie_id=movie.id) }}">Переглянути</a>
+                        <a class="button button-small button-muted" href="{{ url_for('movie_edit_form', movie_id=movie.id) }}">Редагувати</a>
+                        <form method="post" action="{{ url_for('movie_delete', movie_id=movie.id) }}" onsubmit="return confirm('Видалити фільм «{{ movie.title }}»?');">
+                            <button class="button button-small button-danger" type="submit">Видалити</button>
+                        </form>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h2>У каталозі ще немає фільмів</h2>
+            <p>Створіть перший запис, щоб наповнити базу даних.</p>
+            <a class="button button-primary" href="{{ url_for('movie_create_form') }}">Додати фільм</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

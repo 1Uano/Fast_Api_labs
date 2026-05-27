@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-inner">
+        <div class="hero-content">
+            <p class="eyebrow">FastAPI · SQLite · SQLAlchemy</p>
+            <h1>Каталог фільмів</h1>
+            <p class="hero-description">
+                Веб-додаток українською мовою для створення, перегляду,
+                редагування та видалення записів про фільми.
+            </p>
+            <div class="hero-actions">
+                <a class="button button-primary" href="{{ url_for('movies_list') }}">Перейти до каталогу</a>
+                <a class="button button-secondary" href="{{ url_for('movie_create_form') }}">Додати фільм</a>
+            </div>
+            <div class="hero-stats" aria-label="Статистика каталогу">
+                <span class="stat-number">{{ movies_count }}</span>
+                <span class="stat-label">фільмів уже збережено</span>
+            </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+            <div class="poster poster-large"></div>
+            <div class="poster poster-medium"></div>
+            <div class="poster poster-small"></div>
+            <div class="film-strip">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section-soft">
+    <div class="container feature-grid">
+        <article class="feature-card">
+            <h2>Чистий CRUD</h2>
+            <p>Окремі сторінки для списку, перегляду, створення, редагування та видалення фільмів.</p>
+        </article>
+        <article class="feature-card">
+            <h2>Структурована архітектура</h2>
+            <p>Модель, схеми, репозиторій, сервіс і маршрути розміщені в окремих модулях.</p>
+        </article>
+        <article class="feature-card">
+            <h2>Автоматична база</h2>
+            <p>SQLite-файл і таблиця movies створюються під час першого запуску додатку.</p>
+        </article>
+    </div>
+</section>
+{% endblock %}

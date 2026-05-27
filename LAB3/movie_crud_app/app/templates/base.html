@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{{ page_title }} | Каталог фільмів{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/styles.css') }}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="{{ url_for('home') }}" aria-label="На головну сторінку">
+                <span class="brand-mark">M</span>
+                <span class="brand-text">Movie CRUD</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Основна навігація">
+                <a href="{{ url_for('home') }}">Головна</a>
+                <a href="{{ url_for('movies_list') }}">Каталог</a>
+                <a class="nav-action" href="{{ url_for('movie_create_form') }}">Додати фільм</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="site-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>Лабораторна робота FastAPI: сутність Movie, варіант 8.</p>
+            <p>SQLite створюється автоматично під час запуску.</p>
+        </div>
+    </footer>
+</body>
+</html>

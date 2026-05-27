@@ -1,0 +1,77 @@
+Metadata-Version: 2.4
+Name: city-kharkiv-app
+Version: 0.1.0
+Summary: FastAPI веб-додаток українською мовою з інформацією про місто Харків.
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi>=0.115.0
+Requires-Dist: jinja2>=3.1.4
+Requires-Dist: uvicorn[standard]>=0.30.0
+Requires-Dist: python-multipart>=0.0.9
+Requires-Dist: email-validator>=2.1.1
+
+# Харків: міський гід
+
+Невеликий, акуратно структурований веб-додаток на FastAPI українською мовою. Проєкт містить головну сторінку, сторінку з інформацією про Харків і форму зворотного зв'язку з POST-запитом та Pydantic-валідацією.
+
+## Структура
+
+```text
+city_kharkiv_app/
+├── app/
+│   ├── main.py
+│   ├── core/
+│   │   └── config.py
+│   ├── routers/
+│   │   ├── pages.py
+│   │   └── feedback.py
+│   ├── schemas/
+│   │   └── feedback.py
+│   ├── services/
+│   │   └── city_service.py
+│   ├── templates/
+│   └── static/
+├── pyproject.toml
+└── README.md
+```
+
+## Встановлення
+
+Перейдіть у папку проєкту:
+
+```powershell
+cd city_kharkiv_app
+```
+
+Створіть та активуйте віртуальне середовище:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+```
+
+Встановіть залежності через `pyproject.toml`:
+
+```powershell
+pip install -e .
+```
+
+## Запуск
+
+```powershell
+uvicorn app.main:app --reload
+```
+
+Після запуску відкрийте:
+
+- `http://127.0.0.1:8000/` - головна сторінка;
+- `http://127.0.0.1:8000/city` - інформація про Харків;
+- `http://127.0.0.1:8000/feedback` - форма зворотного зв'язку.
+
+## Особливості
+
+- FastAPI як основа застосунку;
+- Jinja2Templates для HTML-шаблонів;
+- StaticFiles для CSS та локального зображення;
+- Pydantic-схема для перевірки форми;
+- чиста структура без `requirements.txt`.

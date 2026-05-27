@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Адмін-панель | Kharkiv Auth App{% endblock %}
+
+{% block content %}
+<section class="page-heading">
+    <div class="container">
+        <p class="eyebrow">Адміністрування</p>
+        <h1>Адмін-панель</h1>
+        <p>Перегляд зареєстрованих користувачів додатку.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        {% if access_denied %}
+            <div class="access-denied">
+                <h2>Доступ заборонено</h2>
+                <p>{{ error }}</p>
+                <a class="button primary" href="/profile">Повернутися до профілю</a>
+            </div>
+        {% else %}
+            <div class="table-panel">
+                <div class="table-header">
+                    <h2>Користувачі</h2>
+                    <span>{{ users | length }} записів</span>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Email</th>
+                                <th>Роль</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                                <tr>
+                                    <td>{{ user.id }}</td>
+                                    <td>{{ user.username }}</td>
+                                    <td>{{ user.email }}</td>
+                                    <td><span class="role-badge">{{ user.role }}</span></td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
